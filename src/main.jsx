@@ -9,10 +9,6 @@ import Login from './components/Login/Login';
 import Register from './components/Register/Register';
 import AuthProvider from './Context/AuthContext/AuthProvider';
 
-
-
-
-
 const router = createBrowserRouter([
   {
     path:'/',
