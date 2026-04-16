@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { use } from 'react';
 import { NavLink } from 'react-router';
 import './Navbar.css'
+import { AuthContext } from '../../Context/AuthContext/AuthContext';
 const Navbar = () => {
-   
+   const authInfo = use(AuthContext);
+   console.log('navbar', authInfo);
     const links = <>
      <li><NavLink to="/">Home</NavLink></li>
      <li><NavLink to="/login">Login</NavLink></li>
@@ -27,16 +29,7 @@ const Navbar = () => {
   </div>
   <div className="navbar-center hidden lg:flex">
     <ul className="menu menu-horizontal px-1">
-      <li><a>Item 1</a></li>
-      <li>
-        <details>
-          <summary>Parent</summary>
-          <ul className="p-2 bg-base-100 w-40 z-1">
-            {links}
-          </ul>
-        </details>
-      </li>
-      <li><a>Item 3</a></li>
+    {links}
     </ul>
   </div>
   <div className="navbar-end">

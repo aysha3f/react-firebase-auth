@@ -1,5 +1,4 @@
 import { createUserWithEmailAndPassword } from 'firebase/auth';
-import React from 'react';
 import { Link } from 'react-router';
 import { auth } from '../../firebase/firebase.init';
 
