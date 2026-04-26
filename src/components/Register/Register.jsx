@@ -15,10 +15,10 @@ const handleRegister = (event) => {
     
     createUser(email, password)
     .then(result =>{console.log(result.user)
-        .catch(error =>{
+        
+    }).catch(error =>{
             console.log(error);
         })
-    })
 }
 
 //  const handleRegister = (event) =>{

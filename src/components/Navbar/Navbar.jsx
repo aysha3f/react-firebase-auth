@@ -3,12 +3,29 @@ import { Link, NavLink } from 'react-router';
 import './Navbar.css'
 import { AuthContext } from '../../Context/AuthContext/AuthContext';
 const Navbar = () => {
-   const { user } = use(AuthContext);
+   const { user, signOutUser } = use(AuthContext);
    
+  const handleSignOut = () =>{
+    signOutUser()
+    .then(() => {
+
+    })
+    .catch(error =>{
+      console.log(error);
+    })
+  }
+
     const links = <>
      <li><NavLink to="/">Home</NavLink></li>
      <li><NavLink to="/login">Login</NavLink></li>
      <li><NavLink to="/register">Register</NavLink></li>
+
+     {
+      user && <>
+       <li><NavLink to="/orders">Orders</NavLink></li> 
+       <li><NavLink to="/profile">Profile</NavLink></li>
+       </>
+     }
   
     </>
     
@@ -33,7 +50,9 @@ const Navbar = () => {
     </ul>
   </div>
   <div className="navbar-end">
-    { user ? <a className="btn">Sign Out</a> : <Link to="/login">Login</Link> }
+    { user ? 
+    <a className="btn" onClick={handleSignOut}>Sign Out</a> 
+    : <Link to="/login">Login</Link> }
   </div>
 </div>
     );
