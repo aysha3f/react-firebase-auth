@@ -10,6 +10,8 @@ import Register from './components/Register/Register';
 import AuthProvider from './Context/AuthContext/AuthProvider';
 import Orders from './components/Orders/Orders';
 import Profile from './components/Profile/Profile';
+import PrivateRouter from './Router/PrivateRouter';
+import Dashboard from './components/Dashboard/Dashboard';
 
 const router = createBrowserRouter([
   {
@@ -30,11 +32,15 @@ const router = createBrowserRouter([
       },
    {
     path:'orders',
-    Component:Orders
+    element: <PrivateRouter><Orders></Orders></PrivateRouter>
    },
    {
     path:'profile',
-    Component:Profile
+element:<PrivateRouter><Profile></Profile></PrivateRouter>
+   },
+   {
+    path:'dashboard',
+    element:<PrivateRouter><Dashboard></Dashboard></PrivateRouter>
    }
     ]
   }

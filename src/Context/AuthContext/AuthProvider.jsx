@@ -5,16 +5,23 @@ import { auth } from '../../firebase/firebase.init';
 
 const AuthProvider = ({children}) => {
    const [user, setUser] = useState(null);
+const [loading, setLoading] = useState(true);
+
+
        const createUser = (email, password)=>{
+        setLoading(true);
         return createUserWithEmailAndPassword(auth, email, password)
     }
    
     const signInUser =(email, password) =>{
-        return signInWithEmailAndPassword(auth,
+        setLoading(true);
+      return signInWithEmailAndPassword(auth,
             email, password )
+          
     }
 
     const signOutUser =()=>{
+        setLoading(true);
   return signOut(auth);
   
     }
@@ -30,6 +37,7 @@ useEffect(() => {
 console.log('current user in auth state change',
     currentUser)
     setUser(currentUser);
+    setLoading(false);
   })
   // clear the observet on unmount
   return () => {
@@ -39,6 +47,7 @@ console.log('current user in auth state change',
 
     const authInfo = {
         user,
+        loading,
         createUser,
         signInUser,
         signOutUser
